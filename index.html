@@ -397,9 +397,14 @@
                   </h3>
                   <p class="text-xs text-slate-600">Encontrou algum erro, trecho confuso ou exemplo desatualizado? Deixe seu comentário.</p>
                 </div>
-                <button type="button" id="btn-toggle-mf" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-slatebrand text-white text-xs font-bold transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> EDITAR
-                </button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <a id="btn-mf-gforms" href="https://docs.google.com/forms/d/e/1FAIpQLScxcNzPWsT4gno7S1a9eAGPdqlp0zRVWHDWTh3YKF_kgR7nZg/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-tealbrand hover:bg-teal-700 text-white text-xs font-bold transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Enviar no Google Forms
+                  </a>
+                  <button type="button" id="btn-toggle-mf" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-slatebrand text-white text-xs font-bold transition">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> EDITAR
+                  </button>
+                </div>
               </div>
 
               <form id="mf-form" class="hidden pt-3 border-t border-slate-100 space-y-3">
@@ -1081,6 +1086,9 @@ tests:
             <button type="button" id="btn-copy-fb" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-semibold text-navy hover:border-tealbrand transition">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar resumo
             </button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScxcNzPWsT4gno7S1a9eAGPdqlp0zRVWHDWTh3YKF_kgR7nZg/viewform?usp=pp_url&entry.275297957=Site+Geral" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tealbrand hover:bg-teal-700 text-white text-[11px] font-bold transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Abrir Google Forms
+            </a>
           </div>
         </div>
         <form id="sf-form" class="grid md:grid-cols-12 gap-3 items-end">
@@ -1103,7 +1111,7 @@ tests:
       </div>
 
       <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-        <span>Academia Interativa</span>
+        <span>© 2026 Tarcisio Bispo de Araujo · Licenciado sob <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer" class="underline hover:text-navy transition">CC BY-NC-SA 4.0</a> (uso livre com atribuição, não comercial).</span>
         <span>Última revisão técnica: 22/12/2026 · Progresso salvo localmente no navegador.</span>
       </div>
     </div>
@@ -1692,6 +1700,7 @@ tests:
     // Para receber feedbacks por e-mail/painel, cole aqui a URL do seu formulário Formspree
     // (ex.: 'https://formspree.io/f/SEU_ID') ou de um webhook compatível com POST JSON.
     const FEEDBACK_ENDPOINT = '';
+    const GOOGLE_FORMS_PREFILL_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLScxcNzPWsT4gno7S1a9eAGPdqlp0zRVWHDWTh3YKF_kgR7nZg/viewform?usp=pp_url&entry.275297957=';
     const FEEDBACK_STORAGE_KEY = 'academia_ep_feedback';
 
     async function sendFeedbackRemote(entry) {
@@ -2039,6 +2048,8 @@ tests:
       renderVideoSlot(m, partObj);
       const mfFormReset = document.getElementById('mf-form');
       if (mfFormReset) mfFormReset.classList.add('hidden');
+      const mfGforms = document.getElementById('btn-mf-gforms');
+      if (mfGforms) mfGforms.href = GOOGLE_FORMS_PREFILL_BASE + encodeURIComponent(`${m.code} - ${m.title}`);
       renderModuleFeedback(m.id);
 
       const detWrap = document.getElementById('reader-details');
