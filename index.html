@@ -1141,7 +1141,15 @@ tests:
     function renderVideoSlot(moduleObj, partObj) {
       const slot = document.getElementById('reader-video-slot');
       if (!slot) return;
-      const cfg = MODULE_VIDEOS[moduleObj.id] || PART_VIDEOS[moduleObj.part];
+      const firstModOfPart = MODULES.find(x => x.part === moduleObj.part);
+      const isPartIntro = firstModOfPart && firstModOfPart.id === moduleObj.id;
+      const cfg = MODULE_VIDEOS[moduleObj.id] || (isPartIntro ? PART_VIDEOS[moduleObj.part] : null);
+      if (!cfg) {
+        slot.innerHTML = '';
+        slot.classList.add('hidden');
+        return;
+      }
+      slot.classList.remove('hidden');
       const rawUrl = (cfg && cfg.url ? cfg.url : '').trim();
       const vTitle = (cfg && cfg.title) || (partObj ? `${partObj.label} · ${partObj.title}` : moduleObj.title);
       const vDur = (cfg && cfg.duration) || '3-4 min';
